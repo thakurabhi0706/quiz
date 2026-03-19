@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAT 2 Quiz Application</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .question-card {
+            transition: all 0.3s ease;
+        }
+        .question-card:hover {
+            transform: translateY(-2px);
+        }
+        .option-label {
+            transition: all 0.2s ease;
+        }
+        .option-label:hover {
+            background-color: #f3f4f6;
+        }
+        .correct-answer {
+            background-color: #10b981 !important;
+            color: white;
+        }
+        .wrong-answer {
+            background-color: #ef4444 !important;
+            color: white;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">CAT 2 Quiz Application</h1>
+            <p class="text-gray-600">Test your knowledge on Data Structures and Algorithms</p>
+        </header>
+
+        <!-- Quiz Stats -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <div class="grid grid-cols-3 gap-4 text-center">
+                <div>
+                    <p class="text-2xl font-bold text-blue-600" id="currentQuestion">1</p>
+                    <p class="text-sm text-gray-600">Current Question</p>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-green-600" id="correctAnswers">0</p>
+                    <p class="text-sm text-gray-600">Correct Answers</p>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-purple-600" id="totalQuestions">0</p>
+                    <p class="text-sm text-gray-600">Total Questions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-gray-200 rounded-full h-3 mb-6">
+            <div class="bg-blue-600 h-3 rounded-full transition-all duration-300" id="progressBar" style="width: 0%"></div>
+        </div>
+
+        <!-- Question Container -->
+        <div class="bg-white rounded-lg shadow-lg p-8 question-card fade-in" id="questionContainer">
+            <div class="mb-6">
+                <span class="inline-block bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded-full" id="topicTag">Topic</span>
+            </div>
+            <h2 class="text-xl font-semibold text-gray-800 mb-6" id="questionText">Loading question...</h2>
+            
+            <div class="space-y-3" id="optionsContainer">
+                <!-- Options will be dynamically inserted here -->
+            </div>
+
+            <div class="mt-6 flex justify-between items-center">
+                <button onclick="previousQuestion()" class="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-2 px-6 rounded-lg transition duration-200" id="prevBtn">
+                    Previous
+                </button>
+                <button onclick="submitAnswer()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg transition duration-200" id="submitBtn">
+                    Submit Answer
+                </button>
+                <button onclick="nextQuestion()" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-6 rounded-lg transition duration-200" id="nextBtn">
+                    Next
+                </button>
+            </div>
+
+            <!-- Feedback Section -->
+            <div id="feedback" class="mt-6 p-4 rounded-lg hidden">
+                <p class="font-semibold" id="feedbackText"></p>
+            </div>
+        </div>
+
+        <!-- Quiz Completion -->
+        <div id="completionScreen" class="bg-white rounded-lg shadow-lg p-8 text-center hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Quiz Completed!</h2>
+            <div class="mb-6">
+                <p class="text-5xl font-bold text-blue-600 mb-2" id="finalScore">0%</p>
+                <p class="text-gray-600" id="scoreMessage">Great job!</p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 mb-6">
+                <div class="bg-green-50 p-4 rounded-lg">
+                    <p class="text-2xl font-bold text-green-600" id="finalCorrect">0</p>
+                    <p class="text-sm text-gray-600">Correct Answers</p>
+                </div>
+                <div class="bg-red-50 p-4 rounded-lg">
+                    <p class="text-2xl font-bold text-red-600" id="finalWrong">0</p>
+                    <p class="text-sm text-gray-600">Wrong Answers</p>
+                </div>
+            </div>
+            <button onclick="restartQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition duration-200">
+                Restart Quiz
+            </button>
+        </div>
+    </div>
+
+    <script src="quiz.js"></script>
+</body>
+</html>
